@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact — Webloft Digital Agency</title>
+<meta name="description" content="Get in touch with Webloft. Start a project, ask about pricing, or just say hello. We respond within 24 hours.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="stylesheet" href="style.css">
+<style>
+/* ── CONTACT-ONLY ── */
+#enquiry { background: var(--sky); }
+.enq-badges { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 2rem; }
+.enq-badge {
+  display: inline-flex; align-items: center; gap: 7px;
+  background: #fff; border: 1px solid var(--line); border-radius: 25px;
+  padding: 7px 14px; font-size: 0.78rem; color: var(--ink); font-weight: 500;
+}
+.enq-badge i { color: var(--cyan); }
+
+/* quick contact cards */
+#quick-contact { padding: 80px 1.25rem 0; background: var(--sky); width: 100%; }
+.qc-grid {
+  max-width: 1100px; margin: 0 auto;
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px;
+  margin-bottom: 0;
+}
+.qc-card {
+  background: #fff; border: 1px solid var(--line); border-radius: 16px;
+  padding: 1.8rem; display: flex; flex-direction: column; gap: 0.7rem;
+  text-decoration: none; transition: all 0.3s ease;
+}
+.qc-card:hover { transform: translateY(-5px); box-shadow: 0 16px 40px rgba(11,30,51,0.1); border-color: var(--cyan); }
+.qc-icon {
+  width: 48px; height: 48px; border-radius: 12px;
+  background: var(--grad); display: flex; align-items: center; justify-content: center;
+  color: #fff; font-size: 1.1rem;
+}
+.qc-card h3 { font-family: var(--fd); font-size: 0.95rem; font-weight: 700; color: var(--ink); }
+.qc-card p  { font-size: 0.86rem; color: var(--slate); }
+.qc-card span { font-size: 0.82rem; color: var(--blue); font-weight: 600; }
+
+/* social connect */
+#social-connect { padding: 70px 1.25rem; background: var(--sky); width: 100%; }
+.social-inner { max-width: 600px; margin: 0 auto; text-align: center; }
+.social-icons { display: flex; gap: 14px; justify-content: center; margin-top: 1.5rem; }
+.social-pill {
+  display: inline-flex; align-items: center; gap: 9px;
+  background: #fff; border: 1px solid var(--line); border-radius: 30px;
+  padding: 10px 20px; font-size: 0.86rem; font-weight: 600; color: var(--ink);
+  text-decoration: none; transition: all 0.25s;
+}
+.social-pill:hover { border-color: var(--cyan); color: var(--blue); box-shadow: 0 6px 18px rgba(41,197,232,0.18); transform: translateY(-2px); }
+.social-pill i { font-size: 1rem; }
+.social-pill.ig i { color: #E1306C; }
+.social-pill.wa i { color: #25D366; }
+.social-pill.em i { color: var(--blue); }
+
+/* FAQ */
+#faq { padding: 90px 1.25rem; background: #fff; width: 100%; }
+.faq-header { max-width: 700px; margin: 0 auto; text-align: center; margin-bottom: 3rem; }
+.faq-header .section-desc { margin: 0 auto; }
+
+@media (max-width: 768px) {
+  .qc-grid { grid-template-columns: 1fr; }
+  .social-icons { flex-direction: column; align-items: center; }
+}
+@media (max-width: 1024px) {
+  .qc-grid { grid-template-columns: 1fr 1fr; }
+}
+</style>
+</head>
+<body>
+
+<div id="loader"><div class="loader-mark">W</div></div>
+
+<div class="float-btns">
+  <a href="tel:+919179818227" class="float-btn float-call" aria-label="Call Webloft"><i class="fas fa-phone-alt"></i></a>
+  <a href="https://wa.me/919179818227?text=Hi%20Webloft%2C%20I%27d%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener noreferrer" class="float-btn float-wa" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+</div>
+
+<nav id="navbar" class="solid">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo"><div class="mark">W</div>Web<span>loft</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="portfolio.html">Portfolio</a></li>
+      <li><a href="contact.html" class="active">Contact</a></li>
+      <li><a href="contact.html" class="nav-cta">Start a Project</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<div id="mobile-menu" aria-hidden="true">
+  <a href="index.html">Home</a>
+  <a href="about.html">About</a>
+  <a href="services.html">Services</a>
+  <a href="portfolio.html">Portfolio</a>
+  <a href="contact.html">Contact</a>
+  <a href="contact.html" class="mob-cta">Start a Project</a>
+</div>
+
+<!-- PAGE HERO -->
+<div class="page-hero">
+  <div class="page-hero-inner">
+    <p class="page-eyebrow">Get In Touch</p>
+    <h1 class="page-title">Let's Build Something<br><em>Great Together</em></h1>
+    <p class="page-desc">Tell us about your project, your business, or your idea. We respond within 24 hours — usually much faster.</p>
+  </div>
+</div>
+
+<!-- QUICK CONTACT CARDS -->
+<section id="quick-contact">
+  <div class="qc-grid">
+    <a href="https://wa.me/919179818227?text=Hi%20Webloft%2C%20I%27d%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener noreferrer" class="qc-card reveal d1">
+      <div class="qc-icon"><i class="fab fa-whatsapp"></i></div>
+      <h3>WhatsApp</h3>
+      <p>Fastest way to reach us. Send a message and we'll respond within hours.</p>
+      <span>+91 91798 18227 →</span>
+    </a>
+    <a href="mailto:webloftorg@gmail.com" class="qc-card reveal d2">
+      <div class="qc-icon"><i class="fas fa-envelope"></i></div>
+      <h3>Email</h3>
+      <p>Prefer email? Send us your brief and we'll get back to you within 24 hours.</p>
+      <span>webloftorg@gmail.com →</span>
+    </a>
+    <a href="tel:+919179818227" class="qc-card reveal d3">
+      <div class="qc-icon"><i class="fas fa-phone-alt"></i></div>
+      <h3>Call Us</h3>
+      <p>Rather talk it through? Give us a call — we're available Mon–Sat, 9 AM – 8 PM.</p>
+      <span>+91 91798 18227 →</span>
+    </a>
+  </div>
+</section>
+
+<!-- ENQUIRY FORM -->
+<section id="enquiry" style="padding-top:50px;">
+  <div class="enquiry-grid" style="max-width:1100px;margin:0 auto;">
+    <div class="enq-left reveal-left">
+      <p class="section-eyebrow">Project Brief</p>
+      <h2 class="section-title">Tell Us About <em>Your Project</em></h2>
+      <p class="section-desc" style="margin-bottom:1.5rem">Whether you have a clear brief or just an idea — we can work with it. Fill in what you know and we'll take it from there.</p>
+      <div class="contact-pt">
+        <div class="cp-icon"><i class="fab fa-whatsapp"></i></div>
+        <div>
+          <div class="cp-label">WhatsApp (Fastest)</div>
+          <div class="cp-val"><a href="https://wa.me/919179818227" target="_blank" rel="noopener noreferrer">+91 91798 18227</a></div>
+        </div>
+      </div>
+      <div class="contact-pt">
+        <div class="cp-icon"><i class="fas fa-envelope"></i></div>
+        <div>
+          <div class="cp-label">Email</div>
+          <div class="cp-val"><a href="mailto:webloftorg@gmail.com">webloftorg@gmail.com</a></div>
+        </div>
+      </div>
+      <div class="contact-pt">
+        <div class="cp-icon"><i class="fab fa-instagram"></i></div>
+        <div>
+          <div class="cp-label">Instagram</div>
+          <div class="cp-val"><a href="https://www.instagram.com/webloftorg" target="_blank" rel="noopener noreferrer">@webloftorg</a></div>
+        </div>
+      </div>
+      <div class="enq-badges">
+        <span class="enq-badge"><i class="fas fa-check-circle"></i>Free Consultation</span>
+        <span class="enq-badge"><i class="fas fa-bolt"></i>24hr Response</span>
+        <span class="enq-badge"><i class="fas fa-lock"></i>No Commitment</span>
+      </div>
+    </div>
+    <div class="reveal-right">
+      <div class="form-wrap">
+        <h3>Start Your Project</h3>
+        <form id="enquiry-form" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="eq-name">Your Name</label>
+              <input id="eq-name" type="text" required placeholder="Full name" autocomplete="name">
+            </div>
+            <div class="form-group">
+              <label for="eq-phone">Phone / WhatsApp</label>
+              <input id="eq-phone" type="tel" required placeholder="Your number" autocomplete="tel">
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="eq-service">Service Needed</label>
+            <select id="eq-service" required>
+              <option value="">Select a service</option>
+              <option>Website Design & Development</option>
+              <option>Landing Page</option>
+              <option>E-Commerce Store</option>
+              <option>UI/UX Design</option>
+              <option>SEO & Performance</option>
+              <option>Brand Identity</option>
+              <option>Website Maintenance</option>
+              <option>Not sure yet — need advice</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="eq-budget">Approximate Budget</label>
+            <select id="eq-budget">
+              <option value="">Select a range</option>
+              <option>Under ₹5,000</option>
+              <option>₹5,000 – ₹15,000</option>
+              <option>₹15,000 – ₹30,000</option>
+              <option>₹30,000 – ₹60,000</option>
+              <option>Above ₹60,000</option>
+              <option>Not sure yet</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="eq-msg">Tell Us About Your Project</label>
+            <textarea id="eq-msg" placeholder="What does your business do? What do you need from the website? Any references or ideas you like?"></textarea>
+          </div>
+          <button type="submit" class="form-submit">
+            Send Enquiry <i class="fas fa-paper-plane"></i>
+          </button>
+          <div class="form-success" id="eq-success">
+            <i class="fas fa-check-circle" style="color:#22C55E;margin-right:6px"></i>
+            Enquiry sent! We'll reply on WhatsApp or email within 24 hours.
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOCIAL CONNECT -->
+<section id="social-connect">
+  <div class="social-inner reveal">
+    <p class="section-eyebrow" style="justify-content:center;">Follow Along</p>
+    <h2 class="section-title" style="margin-bottom:0.6rem">Find Us <em>Online</em></h2>
+    <p class="section-desc" style="margin:0 auto">Follow our journey, see our latest work, or just say hello.</p>
+    <div class="social-icons">
+      <a href="https://www.instagram.com/webloftorg" target="_blank" rel="noopener noreferrer" class="social-pill ig">
+        <i class="fab fa-instagram"></i>@webloftorg
+      </a>
+      <a href="https://wa.me/919179818227" target="_blank" rel="noopener noreferrer" class="social-pill wa">
+        <i class="fab fa-whatsapp"></i>WhatsApp Us
+      </a>
+      <a href="mailto:webloftorg@gmail.com" class="social-pill em">
+        <i class="fas fa-envelope"></i>Email Us
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="faq-header reveal">
+    <p class="section-eyebrow">FAQ</p>
+    <h2 class="section-title">Common <em>Questions</em></h2>
+    <p class="section-desc">Quick answers to the things most people want to know before getting started.</p>
+  </div>
+  <div class="faq-wrap">
+    <div class="faq-item reveal d1">
+      <div class="faq-q">How much does a website cost? <i class="fas fa-plus"></i></div>
+      <div class="faq-a"><p>Every project is quoted based on scope — the number of pages, features needed, and complexity. We believe in transparent pricing, so we'll give you a clear number before you commit to anything. WhatsApp us for a fast estimate.</p></div>
+    </div>
+    <div class="faq-item reveal d2">
+      <div class="faq-q">How long does it take to build a website? <i class="fas fa-plus"></i></div>
+      <div class="faq-a"><p>A landing page can be done in 48–72 hours. A full multi-page website typically takes 7–14 days depending on complexity and how quickly you provide content. We'll give you a realistic timeline upfront.</p></div>
+    </div>
+    <div class="faq-item reveal d3">
+      <div class="faq-q">Do I need to provide my own content and images? <i class="fas fa-plus"></i></div>
+      <div class="faq-a"><p>It helps, but it's not required. We can work with what you have, source free-to-use images, and write placeholder or actual copy for your site. We'll guide you through exactly what's needed at each stage.</p></div>
+    </div>
+    <div class="faq-item reveal d4">
+      <div class="faq-q">Will I own my website after you build it? <i class="fas fa-plus"></i></div>
+      <div class="faq-a"><p>100%. All code, all files, all accounts — belong to you completely after project handover. No lock-in, no hidden subscriptions to keep your site running, and no fees to "unlock" your own website.</p></div>
+    </div>
+    <div class="faq-item reveal d5">
+      <div class="faq-q">Can you redesign my existing website? <i class="fas fa-plus"></i></div>
+      <div class="faq-a"><p>Absolutely. Whether your site is outdated, slow, or just doesn't represent your brand properly — we can redesign it from scratch or improve what you have. Send us your current site link on WhatsApp and we'll take a look.</p></div>
+    </div>
+    <div class="faq-item reveal d6">
+      <div class="faq-q">Do you offer ongoing support after launch? <i class="fas fa-plus"></i></div>
+      <div class="faq-a"><p>Yes. We offer monthly maintenance packages for updates, fixes, and performance monitoring. Even if you don't take a package, we're always one WhatsApp message away if something comes up.</p></div>
+    </div>
+    <div class="faq-item reveal d7">
+      <div class="faq-q">What information do I need to provide to get started? <i class="fas fa-plus"></i></div>
+      <div class="faq-a"><p>Just the basics: your business name, what you do, what you need from the site, and any references or examples you like. We'll ask the right questions to gather everything else. You don't need a fully formed brief to reach out.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BAND -->
+<div class="cta-band">
+  <div class="cta-band-inner reveal">
+    <h2>Still Got Questions?</h2>
+    <p>Just message us on WhatsApp. It's the fastest way to get a real answer from the actual person who'll build your site.</p>
+    <a href="https://wa.me/919179818227?text=Hi%20Webloft%2C%20I%20have%20a%20question%20about%20getting%20started." target="_blank" rel="noopener noreferrer" class="btn-grad"><i class="fab fa-whatsapp"></i>Message Us Now</a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="foot-brand">
+      <a href="index.html" class="logo"><div class="mark">W</div>Webloft</a>
+      <p>We build digital experiences that help businesses grow — fast, affordable, and built to last.</p>
+      <div class="soc-row" style="margin-top:1.2rem;padding-top:1.2rem;border-top:1px solid rgba(255,255,255,0.08);">
+        <a href="https://www.instagram.com/webloftorg" target="_blank" rel="noopener noreferrer" class="soc-btn soc-ig" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="https://wa.me/919179818227" target="_blank" rel="noopener noreferrer" class="soc-btn soc-wa" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+        <a href="mailto:webloftorg@gmail.com" class="soc-btn soc-em" aria-label="Email"><i class="fas fa-envelope"></i></a>
+      </div>
+    </div>
+    <div class="foot-col">
+      <h4>Pages</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="portfolio.html">Portfolio</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+    <div class="foot-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="services.html">Web Design & Dev</a></li>
+        <li><a href="services.html">UI/UX Design</a></li>
+        <li><a href="services.html">E-Commerce</a></li>
+        <li><a href="services.html">Landing Pages</a></li>
+        <li><a href="services.html">SEO & Performance</a></li>
+      </ul>
+    </div>
+    <div class="foot-col">
+      <h4>Contact</h4>
+      <div class="foot-contact-li"><i class="fas fa-envelope"></i><span><a href="mailto:webloftorg@gmail.com">webloftorg@gmail.com</a></span></div>
+      <div class="foot-contact-li"><i class="fas fa-phone-alt"></i><span><a href="tel:+919179818227">+91 91798 18227</a></span></div>
+      <div class="foot-contact-li"><i class="fab fa-instagram"></i><span><a href="https://www.instagram.com/webloftorg" target="_blank" rel="noopener noreferrer">@webloftorg</a></span></div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; <span id="yr"></span> Webloft. All rights reserved.</p>
+    <p>Built with <span>&#10084;</span> by <span>Webloft</span></p>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+<script>document.getElementById('yr').textContent = new Date().getFullYear();</script>
+</body>
+</html>

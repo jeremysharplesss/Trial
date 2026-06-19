@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Services — Webloft Digital Agency</title>
+<meta name="description" content="Webloft offers web design, web development, UI/UX, e-commerce, SEO, landing pages, and more. Affordable, professional, fast.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="stylesheet" href="style.css">
+<style>
+/* ── SERVICES-ONLY ── */
+#all-services { padding: 90px 1.25rem; background: var(--sky); width: 100%; }
+.all-services-grid {
+  max-width: 1200px; margin: 0 auto;
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px;
+}
+.svc-detail-card {
+  background: #fff; border: 1px solid var(--line); border-radius: 16px;
+  padding: 2.2rem 1.8rem; display: flex; flex-direction: column;
+  transition: all 0.35s ease; position: relative; overflow: hidden;
+}
+.svc-detail-card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: var(--grad); transform: scaleX(0); transform-origin: left;
+  transition: transform 0.35s ease;
+}
+.svc-detail-card:hover::before { transform: scaleX(1); }
+.svc-detail-card:hover { box-shadow: 0 20px 50px rgba(11,30,51,0.12); transform: translateY(-5px); }
+.svc-big-icon {
+  width: 58px; height: 58px; border-radius: 14px;
+  background: var(--ink); color: var(--cyan);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.3rem; margin-bottom: 1.4rem; flex-shrink: 0;
+  transition: background 0.3s;
+}
+.svc-detail-card:hover .svc-big-icon { background: var(--grad); color: #fff; }
+.svc-detail-card h3 {
+  font-family: var(--fd); font-size: 1.15rem; font-weight: 700;
+  color: var(--ink); margin-bottom: 0.6rem;
+}
+.svc-detail-card > p { font-size: 0.88rem; color: var(--slate); line-height: 1.7; margin-bottom: 1.2rem; flex: 1; }
+.svc-includes { list-style: none; margin-bottom: 1.4rem; }
+.svc-includes li {
+  display: flex; align-items: center; gap: 9px;
+  font-size: 0.82rem; color: var(--slate); padding: 6px 0;
+  border-bottom: 1px solid var(--line);
+}
+.svc-includes li:last-child { border-bottom: none; }
+.svc-includes li i { color: var(--cyan); font-size: 0.78rem; flex-shrink: 0; }
+.svc-link {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 0.83rem; font-weight: 600; color: var(--blue);
+  text-decoration: none; margin-top: auto;
+  transition: gap 0.2s;
+}
+.svc-link:hover { gap: 10px; }
+
+/* pricing */
+#pricing { padding: 90px 1.25rem; background: #fff; width: 100%; }
+.pricing-header { max-width: 1200px; margin: 0 auto; text-align: center; margin-bottom: 3.5rem; }
+.pricing-header .section-desc { margin: 0 auto; }
+.pricing-grid {
+  max-width: 1100px; margin: 0 auto;
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; align-items: start;
+}
+.price-card {
+  background: var(--sky); border: 1.5px solid var(--line);
+  border-radius: 18px; padding: 2.2rem 1.8rem;
+  transition: all 0.3s ease; position: relative;
+}
+.price-card.featured {
+  background: var(--ink); border-color: var(--ink);
+  transform: scale(1.04);
+  box-shadow: 0 24px 60px rgba(11,30,51,0.22);
+}
+.featured-tag {
+  position: absolute; top: -13px; left: 50%; transform: translateX(-50%);
+  background: var(--grad); color: #fff; font-size: 0.68rem; font-weight: 700;
+  letter-spacing: 1.5px; text-transform: uppercase; padding: 5px 16px; border-radius: 20px;
+  white-space: nowrap;
+}
+.price-tier {
+  font-size: 0.72rem; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 2px; color: var(--blue); margin-bottom: 0.7rem;
+}
+.price-card.featured .price-tier { color: var(--cyan); }
+.price-card h3 { font-family: var(--fd); font-size: 1.2rem; font-weight: 700; color: var(--ink); margin-bottom: 0.5rem; }
+.price-card.featured h3 { color: #fff; }
+.price-amount {
+  font-family: var(--fd); font-size: 2.1rem; font-weight: 800;
+  color: var(--ink); line-height: 1; margin: 1rem 0;
+}
+.price-card.featured .price-amount { color: var(--cyan); }
+.price-note { font-size: 0.78rem; color: var(--slate); margin-bottom: 1.6rem; }
+.price-card.featured .price-note { color: rgba(255,255,255,0.5); }
+.price-list { list-style: none; margin-bottom: 1.8rem; }
+.price-list li {
+  display: flex; align-items: flex-start; gap: 9px;
+  font-size: 0.85rem; color: var(--slate); padding: 7px 0;
+  border-bottom: 1px solid rgba(0,0,0,0.06);
+}
+.price-card.featured .price-list li { color: rgba(255,255,255,0.7); border-color: rgba(255,255,255,0.08); }
+.price-list li:last-child { border-bottom: none; }
+.price-list li i { color: var(--cyan); font-size: 0.82rem; flex-shrink: 0; margin-top: 2px; }
+.price-list li i.no { color: #9CA3AF; }
+.price-card .btn-grad { width: 100%; justify-content: center; }
+.price-card .btn-outline-ink { width: 100%; justify-content: center; }
+.price-note-bottom { max-width: 1100px; margin: 1.8rem auto 0; text-align: center; }
+.price-note-bottom p { font-size: 0.84rem; color: var(--slate); }
+.price-note-bottom span { color: var(--blue); font-weight: 600; }
+
+@media (max-width: 1024px) {
+  .all-services-grid { grid-template-columns: repeat(2, 1fr); }
+  .pricing-grid { grid-template-columns: 1fr; max-width: 480px; }
+  .price-card.featured { transform: scale(1); }
+}
+@media (max-width: 600px) {
+  .all-services-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<div id="loader"><div class="loader-mark">W</div></div>
+
+<div class="float-btns">
+  <a href="tel:+919179818227" class="float-btn float-call" aria-label="Call Webloft"><i class="fas fa-phone-alt"></i></a>
+  <a href="https://wa.me/919179818227?text=Hi%20Webloft%2C%20I%27d%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener noreferrer" class="float-btn float-wa" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+</div>
+
+<nav id="navbar" class="solid">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo"><div class="mark">W</div>Web<span>loft</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="services.html" class="active">Services</a></li>
+      <li><a href="portfolio.html">Portfolio</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="contact.html" class="nav-cta">Start a Project</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<div id="mobile-menu" aria-hidden="true">
+  <a href="index.html">Home</a>
+  <a href="about.html">About</a>
+  <a href="services.html">Services</a>
+  <a href="portfolio.html">Portfolio</a>
+  <a href="contact.html">Contact</a>
+  <a href="contact.html" class="mob-cta">Start a Project</a>
+</div>
+
+<!-- PAGE HERO -->
+<div class="page-hero">
+  <div class="page-hero-inner">
+    <p class="page-eyebrow">Our Services</p>
+    <h1 class="page-title">Everything You Need to<br><em>Win Online</em></h1>
+    <p class="page-desc">From a simple landing page to a full digital presence — we handle the design, the code, and the launch.</p>
+  </div>
+</div>
+
+<!-- ALL SERVICES -->
+<section id="all-services">
+  <div class="services-header reveal" style="max-width:1200px;margin:0 auto 3.5rem;text-align:center;">
+    <p class="section-eyebrow">What We Offer</p>
+    <h2 class="section-title">Every Service, <em>Done Right</em></h2>
+    <p class="section-desc" style="margin:0 auto">We keep our service list focused so we can be genuinely great at everything we offer.</p>
+  </div>
+  <div class="all-services-grid">
+    <div class="svc-detail-card reveal d1">
+      <div class="svc-big-icon"><i class="fas fa-laptop-code"></i></div>
+      <h3>Website Design & Development</h3>
+      <p>Custom websites built from scratch — no templates, no page-builders. Fast, responsive, and crafted to reflect your brand.</p>
+      <ul class="svc-includes">
+        <li><i class="fas fa-check"></i>Custom design from scratch</li>
+        <li><i class="fas fa-check"></i>Mobile-first & fully responsive</li>
+        <li><i class="fas fa-check"></i>Fast loading (optimised code)</li>
+        <li><i class="fas fa-check"></i>Cross-browser compatible</li>
+        <li><i class="fas fa-check"></i>WhatsApp / call integration</li>
+      </ul>
+      <a href="contact.html" class="svc-link">Get a quote <i class="fas fa-arrow-right"></i></a>
+    </div>
+    <div class="svc-detail-card reveal d2">
+      <div class="svc-big-icon"><i class="fas fa-layer-group"></i></div>
+      <h3>UI/UX Design</h3>
+      <p>Interfaces designed for real users — clean, intuitive, and beautiful. We make sure every click and scroll feels effortless.</p>
+      <ul class="svc-includes">
+        <li><i class="fas fa-check"></i>Wireframing & prototyping</li>
+        <li><i class="fas fa-check"></i>Visual design & brand alignment</li>
+        <li><i class="fas fa-check"></i>User flow optimisation</li>
+        <li><i class="fas fa-check"></i>Conversion-focused layouts</li>
+        <li><i class="fas fa-check"></i>Figma design files included</li>
+      </ul>
+      <a href="contact.html" class="svc-link">Get a quote <i class="fas fa-arrow-right"></i></a>
+    </div>
+    <div class="svc-detail-card reveal d3">
+      <div class="svc-big-icon"><i class="fas fa-shopping-bag"></i></div>
+      <h3>E-Commerce Development</h3>
+      <p>Online stores that sell. From product pages to checkout, we build stores that make buying simple and trustworthy.</p>
+      <ul class="svc-includes">
+        <li><i class="fas fa-check"></i>Product catalogue setup</li>
+        <li><i class="fas fa-check"></i>Payment gateway integration</li>
+        <li><i class="fas fa-check"></i>Cart & checkout flow</li>
+        <li><i class="fas fa-check"></i>Order management system</li>
+        <li><i class="fas fa-check"></i>Mobile-optimised shopping</li>
+      </ul>
+      <a href="contact.html" class="svc-link">Get a quote <i class="fas fa-arrow-right"></i></a>
+    </div>
+    <div class="svc-detail-card reveal d4">
+      <div class="svc-big-icon"><i class="fas fa-bullhorn"></i></div>
+      <h3>Landing Pages</h3>
+      <p>Single-page sites built to convert. Perfect for ad campaigns, product launches, or capturing leads from social media.</p>
+      <ul class="svc-includes">
+        <li><i class="fas fa-check"></i>High-conversion copywriting</li>
+        <li><i class="fas fa-check"></i>Lead capture forms</li>
+        <li><i class="fas fa-check"></i>CTA optimisation</li>
+        <li><i class="fas fa-check"></i>Fast 48–72 hr turnaround</li>
+        <li><i class="fas fa-check"></i>A/B testing friendly</li>
+      </ul>
+      <a href="contact.html" class="svc-link">Get a quote <i class="fas fa-arrow-right"></i></a>
+    </div>
+    <div class="svc-detail-card reveal d5">
+      <div class="svc-big-icon"><i class="fas fa-search"></i></div>
+      <h3>SEO & Performance</h3>
+      <p>Get found on Google. We optimise your site's structure, speed, and content so you rank higher and load faster.</p>
+      <ul class="svc-includes">
+        <li><i class="fas fa-check"></i>On-page SEO setup</li>
+        <li><i class="fas fa-check"></i>Meta tags & schema markup</li>
+        <li><i class="fas fa-check"></i>Page speed optimisation</li>
+        <li><i class="fas fa-check"></i>Google Search Console setup</li>
+        <li><i class="fas fa-check"></i>Core Web Vitals improvement</li>
+      </ul>
+      <a href="contact.html" class="svc-link">Get a quote <i class="fas fa-arrow-right"></i></a>
+    </div>
+    <div class="svc-detail-card reveal d6">
+      <div class="svc-big-icon"><i class="fas fa-paint-brush"></i></div>
+      <h3>Brand Identity</h3>
+      <p>Your brand is more than a logo. We create the full visual system — colours, typography, and style guide — that makes you look professional everywhere.</p>
+      <ul class="svc-includes">
+        <li><i class="fas fa-check"></i>Logo design</li>
+        <li><i class="fas fa-check"></i>Brand colour palette</li>
+        <li><i class="fas fa-check"></i>Typography system</li>
+        <li><i class="fas fa-check"></i>Social media kit</li>
+        <li><i class="fas fa-check"></i>Full brand style guide</li>
+      </ul>
+      <a href="contact.html" class="svc-link">Get a quote <i class="fas fa-arrow-right"></i></a>
+    </div>
+    <div class="svc-detail-card reveal d7">
+      <div class="svc-big-icon"><i class="fas fa-headset"></i></div>
+      <h3>Website Maintenance</h3>
+      <p>Keep your site updated, secure, and performing. We handle changes, fixes, and updates so you can focus on your business.</p>
+      <ul class="svc-includes">
+        <li><i class="fas fa-check"></i>Content updates</li>
+        <li><i class="fas fa-check"></i>Bug fixes & security checks</li>
+        <li><i class="fas fa-check"></i>Performance monitoring</li>
+        <li><i class="fas fa-check"></i>Monthly reports</li>
+        <li><i class="fas fa-check"></i>WhatsApp support access</li>
+      </ul>
+      <a href="contact.html" class="svc-link">Get a quote <i class="fas fa-arrow-right"></i></a>
+    </div>
+    <div class="svc-detail-card reveal d8">
+      <div class="svc-big-icon"><i class="fas fa-chart-bar"></i></div>
+      <h3>Analytics & Tracking</h3>
+      <p>Know exactly what's working on your site. We set up full analytics so you can make smart decisions based on real data.</p>
+      <ul class="svc-includes">
+        <li><i class="fas fa-check"></i>Google Analytics 4 setup</li>
+        <li><i class="fas fa-check"></i>Conversion tracking</li>
+        <li><i class="fas fa-check"></i>Goal & event configuration</li>
+        <li><i class="fas fa-check"></i>Monthly performance report</li>
+        <li><i class="fas fa-check"></i>Heatmap integration</li>
+      </ul>
+      <a href="contact.html" class="svc-link">Get a quote <i class="fas fa-arrow-right"></i></a>
+    </div>
+    <div class="svc-detail-card reveal d1">
+      <div class="svc-big-icon"><i class="fas fa-server"></i></div>
+      <h3>Hosting & Domain Setup</h3>
+      <p>We help you pick the right hosting, set up your domain, configure DNS, and make sure your site is live and fast from day one.</p>
+      <ul class="svc-includes">
+        <li><i class="fas fa-check"></i>Domain registration guidance</li>
+        <li><i class="fas fa-check"></i>Hosting setup & configuration</li>
+        <li><i class="fas fa-check"></i>SSL certificate (HTTPS)</li>
+        <li><i class="fas fa-check"></i>Email setup (professional)</li>
+        <li><i class="fas fa-check"></i>Deployment & go-live support</li>
+      </ul>
+      <a href="contact.html" class="svc-link">Get a quote <i class="fas fa-arrow-right"></i></a>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing">
+  <div class="pricing-header reveal">
+    <p class="section-eyebrow">Pricing</p>
+    <h2 class="section-title">Simple, <em>Transparent</em> Pricing</h2>
+    <p class="section-desc">No surprise invoices. Every package is clearly scoped — and every project includes direct access to your builder.</p>
+  </div>
+  <div class="pricing-grid">
+    <div class="price-card reveal d1">
+      <div class="price-tier">Starter</div>
+      <h3>Landing Page</h3>
+      <div class="price-amount">Custom</div>
+      <p class="price-note">Quoted per project. WhatsApp us for a quick estimate.</p>
+      <ul class="price-list">
+        <li><i class="fas fa-check"></i>1-page design</li>
+        <li><i class="fas fa-check"></i>Mobile responsive</li>
+        <li><i class="fas fa-check"></i>Contact / lead form</li>
+        <li><i class="fas fa-check"></i>WhatsApp button</li>
+        <li><i class="fas fa-check"></i>Basic SEO setup</li>
+        <li><i class="fas fa-check"></i>48–72 hr delivery</li>
+        <li><i class="fas fa-times no"></i>Multi-page site</li>
+        <li><i class="fas fa-times no"></i>E-commerce features</li>
+      </ul>
+      <a href="contact.html" class="btn-outline-ink">Get a Quote</a>
+    </div>
+    <div class="price-card featured reveal d2">
+      <div class="featured-tag">Most Popular</div>
+      <div class="price-tier">Growth</div>
+      <h3>Full Website</h3>
+      <div class="price-amount">Custom</div>
+      <p class="price-note">5–8 pages. Tailored to your business. WhatsApp for a quote.</p>
+      <ul class="price-list">
+        <li><i class="fas fa-check"></i>5–8 pages custom design</li>
+        <li><i class="fas fa-check"></i>Mobile-first responsive</li>
+        <li><i class="fas fa-check"></i>Animations & interactions</li>
+        <li><i class="fas fa-check"></i>Contact forms + WhatsApp</li>
+        <li><i class="fas fa-check"></i>Full SEO setup</li>
+        <li><i class="fas fa-check"></i>Google Analytics</li>
+        <li><i class="fas fa-check"></i>Hosting & domain help</li>
+        <li><i class="fas fa-check"></i>1 month free support</li>
+      </ul>
+      <a href="contact.html" class="btn-grad">Get a Quote</a>
+    </div>
+    <div class="price-card reveal d3">
+      <div class="price-tier">Premium</div>
+      <h3>E-Commerce / Custom</h3>
+      <div class="price-amount">Custom</div>
+      <p class="price-note">Complex projects, online stores, or full brand builds.</p>
+      <ul class="price-list">
+        <li><i class="fas fa-check"></i>Everything in Growth</li>
+        <li><i class="fas fa-check"></i>Online store / product pages</li>
+        <li><i class="fas fa-check"></i>Payment gateway setup</li>
+        <li><i class="fas fa-check"></i>Admin dashboard</li>
+        <li><i class="fas fa-check"></i>Brand identity package</li>
+        <li><i class="fas fa-check"></i>Advanced analytics</li>
+        <li><i class="fas fa-check"></i>Ongoing monthly retainer</li>
+        <li><i class="fas fa-check"></i>Priority WhatsApp support</li>
+      </ul>
+      <a href="contact.html" class="btn-outline-ink">Get a Quote</a>
+    </div>
+  </div>
+  <div class="price-note-bottom reveal">
+    <p>All prices are <span>custom-quoted</span> based on your project scope. <span>WhatsApp us</span> for a fast, honest estimate — usually within a few hours.</p>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <div class="marquee-item"><i class="fas fa-code"></i>Web Development</div>
+    <div class="marquee-item"><i class="fas fa-palette"></i>UI/UX Design</div>
+    <div class="marquee-item"><i class="fas fa-mobile-alt"></i>Responsive Design</div>
+    <div class="marquee-item"><i class="fas fa-search"></i>SEO Optimisation</div>
+    <div class="marquee-item"><i class="fas fa-shopping-cart"></i>E-Commerce Sites</div>
+    <div class="marquee-item"><i class="fas fa-bullhorn"></i>Landing Pages</div>
+    <div class="marquee-item"><i class="fas fa-paint-brush"></i>Brand Identity</div>
+    <div class="marquee-item"><i class="fas fa-chart-line"></i>Digital Growth</div>
+    <div class="marquee-item"><i class="fas fa-server"></i>Hosting & Domains</div>
+    <div class="marquee-item"><i class="fas fa-handshake"></i>Ongoing Support</div>
+    <div class="marquee-item"><i class="fas fa-code"></i>Web Development</div>
+    <div class="marquee-item"><i class="fas fa-palette"></i>UI/UX Design</div>
+    <div class="marquee-item"><i class="fas fa-mobile-alt"></i>Responsive Design</div>
+    <div class="marquee-item"><i class="fas fa-search"></i>SEO Optimisation</div>
+    <div class="marquee-item"><i class="fas fa-shopping-cart"></i>E-Commerce Sites</div>
+    <div class="marquee-item"><i class="fas fa-bullhorn"></i>Landing Pages</div>
+    <div class="marquee-item"><i class="fas fa-paint-brush"></i>Brand Identity</div>
+    <div class="marquee-item"><i class="fas fa-chart-line"></i>Digital Growth</div>
+    <div class="marquee-item"><i class="fas fa-server"></i>Hosting & Domains</div>
+    <div class="marquee-item"><i class="fas fa-handshake"></i>Ongoing Support</div>
+  </div>
+</div>
+
+<!-- CTA -->
+<div class="cta-band">
+  <div class="cta-band-inner reveal">
+    <h2>Not Sure Which Service You Need?</h2>
+    <p>Just tell us about your business and your goals — we'll recommend the right approach and give you a fast, honest quote.</p>
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+      <a href="https://wa.me/919179818227?text=Hi%20Webloft%2C%20I%20need%20help%20choosing%20the%20right%20service." target="_blank" rel="noopener noreferrer" class="btn-grad"><i class="fab fa-whatsapp"></i>Chat With Us</a>
+      <a href="contact.html" class="btn-outline"><i class="fas fa-envelope"></i>Send an Enquiry</a>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="foot-brand">
+      <a href="index.html" class="logo"><div class="mark">W</div>Webloft</a>
+      <p>We build digital experiences that help businesses grow — fast, affordable, and built to last.</p>
+      <div class="soc-row" style="margin-top:1.2rem;padding-top:1.2rem;border-top:1px solid rgba(255,255,255,0.08);">
+        <a href="https://www.instagram.com/webloftorg" target="_blank" rel="noopener noreferrer" class="soc-btn soc-ig" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="https://wa.me/919179818227" target="_blank" rel="noopener noreferrer" class="soc-btn soc-wa" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+        <a href="mailto:webloftorg@gmail.com" class="soc-btn soc-em" aria-label="Email"><i class="fas fa-envelope"></i></a>
+      </div>
+    </div>
+    <div class="foot-col">
+      <h4>Pages</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="portfolio.html">Portfolio</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+    <div class="foot-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="services.html">Web Design & Dev</a></li>
+        <li><a href="services.html">UI/UX Design</a></li>
+        <li><a href="services.html">E-Commerce</a></li>
+        <li><a href="services.html">Landing Pages</a></li>
+        <li><a href="services.html">SEO & Performance</a></li>
+      </ul>
+    </div>
+    <div class="foot-col">
+      <h4>Contact</h4>
+      <div class="foot-contact-li"><i class="fas fa-envelope"></i><span><a href="mailto:webloftorg@gmail.com">webloftorg@gmail.com</a></span></div>
+      <div class="foot-contact-li"><i class="fas fa-phone-alt"></i><span><a href="tel:+919179818227">+91 91798 18227</a></span></div>
+      <div class="foot-contact-li"><i class="fab fa-instagram"></i><span><a href="https://www.instagram.com/webloftorg" target="_blank" rel="noopener noreferrer">@webloftorg</a></span></div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; <span id="yr"></span> Webloft. All rights reserved.</p>
+    <p>Built with <span>&#10084;</span> by <span>Webloft</span></p>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+<script>document.getElementById('yr').textContent = new Date().getFullYear();</script>
+</body>
+</html>

@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Webloft — Digital Agency | Web Development & UI/UX</title>
+<meta name="description" content="Webloft is a modern digital agency specialising in web development, UI/UX design, and digital growth. We build websites that convert.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="stylesheet" href="style.css">
+<style>
+/* ── HOME-ONLY extras ── */
+.typed-wrap { display: inline-block; position: relative; }
+.typed-cursor {
+  display: inline-block; width: 3px; height: 0.9em;
+  background: var(--cyan); margin-left: 4px;
+  vertical-align: middle; animation: blink 0.9s step-end infinite;
+}
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+
+/* hero trust pills */
+.hero-trust {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 10px;
+  margin-top: 2rem;
+  opacity: 0; animation: fadeUp 0.9s 1.35s ease forwards;
+}
+.trust-pill {
+  display: inline-flex; align-items: center; gap: 7px;
+  font-size: 0.76rem; color: rgba(255,255,255,0.75);
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.14);
+  padding: 7px 14px; border-radius: 30px;
+}
+.trust-pill i { color: var(--cyan); font-size: 0.72rem; }
+
+/* services teaser on home */
+#services-home { padding: 90px 1.25rem; background: var(--sky); width: 100%; }
+
+/* testimonials */
+#testimonials { padding: 90px 1.25rem; background: #fff; width: 100%; }
+.testi-header { max-width: 1200px; margin: 0 auto; text-align: center; margin-bottom: 3rem; }
+.testi-header .section-desc { margin: 0 auto; }
+.testi-grid {
+  max-width: 1200px; margin: 0 auto;
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px;
+}
+.testi-card {
+  background: var(--sky); border: 1px solid var(--line);
+  border-radius: 14px; padding: 1.8rem;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.testi-card:hover { transform: translateY(-5px); box-shadow: 0 16px 44px rgba(11,30,51,0.1); }
+.stars { color: var(--cyan); font-size: 0.82rem; margin-bottom: 0.9rem; }
+.testi-text { color: var(--slate); font-size: 0.9rem; line-height: 1.72; margin-bottom: 1.2rem; font-style: italic; }
+.testi-author { display: flex; align-items: center; gap: 11px; }
+.testi-avatar {
+  width: 42px; height: 42px; border-radius: 50%;
+  background: var(--grad); display: flex; align-items: center; justify-content: center;
+  color: #fff; font-weight: 700; font-size: 1rem; flex-shrink: 0;
+  font-family: var(--fd);
+}
+.testi-name { font-weight: 600; font-size: 0.88rem; color: var(--ink); }
+.testi-co   { font-size: 0.76rem; color: var(--slate); }
+
+/* why section */
+#why { padding: 90px 1.25rem; background: var(--sky); width: 100%; }
+.why-header { max-width: 1200px; margin: 0 auto; text-align: center; margin-bottom: 3.5rem; }
+.why-header .section-desc { margin: 0 auto; }
+
+@media (max-width: 768px) {
+  .testi-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 1024px) {
+  .testi-grid { grid-template-columns: 1fr 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader"><div class="loader-mark">W</div></div>
+
+<!-- FLOATING BUTTONS -->
+<div class="float-btns">
+  <a href="tel:+919179818227" class="float-btn float-call" aria-label="Call Webloft"><i class="fas fa-phone-alt"></i></a>
+  <a href="https://wa.me/919179818227?text=Hi%20Webloft%2C%20I%27d%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener noreferrer" class="float-btn float-wa" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+</div>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <div class="mark">W</div>
+      Web<span>loft</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="portfolio.html">Portfolio</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="contact.html" class="nav-cta">Start a Project</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div id="mobile-menu" aria-hidden="true">
+  <a href="index.html">Home</a>
+  <a href="about.html">About</a>
+  <a href="services.html">Services</a>
+  <a href="portfolio.html">Portfolio</a>
+  <a href="contact.html">Contact</a>
+  <a href="contact.html" class="mob-cta">Start a Project</a>
+</div>
+
+<!-- HERO -->
+<section id="home">
+  <div class="hero-bg-fx"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Digital Agency &nbsp;·&nbsp; Web Development &nbsp;·&nbsp; UI/UX</div>
+    <h1 class="hero-title">
+      We Build Websites<br>That Actually
+      <em class="typed-wrap"><span id="typed"></span><span class="typed-cursor"></span></em>
+    </h1>
+    <p class="hero-sub">
+      From landing pages to full platforms — Webloft crafts digital experiences that look stunning, load fast, and grow your business.
+    </p>
+    <div class="hero-btns">
+      <a href="portfolio.html" class="btn-grad"><i class="fas fa-eye"></i>See Our Work</a>
+      <a href="contact.html" class="btn-outline"><i class="fas fa-arrow-right"></i>Start a Project</a>
+    </div>
+    <div class="hero-trust">
+      <span class="trust-pill"><i class="fas fa-check-circle"></i>Real Client Results</span>
+      <span class="trust-pill"><i class="fas fa-bolt"></i>Fast Delivery</span>
+      <span class="trust-pill"><i class="fas fa-shield-alt"></i>No Fluff, Just Results</span>
+      <span class="trust-pill"><i class="fab fa-whatsapp"></i>Direct Communication</span>
+    </div>
+  </div>
+  <div class="hero-scroll" aria-hidden="true"><span>Scroll</span><i class="fas fa-chevron-down"></i></div>
+</section>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="stats-inner">
+    <div class="stat-item reveal d1"><div class="stat-num"><span class="counter" data-target="10">0</span>+</div><div class="stat-label">Projects Delivered</div></div>
+    <div class="stat-item reveal d2"><div class="stat-num"><span class="counter" data-target="5">0</span>+</div><div class="stat-label">Happy Clients</div></div>
+    <div class="stat-item reveal d3"><div class="stat-num"><span class="counter" data-target="100">0</span>%</div><div class="stat-label">On-Time Delivery</div></div>
+    <div class="stat-item reveal d4"><div class="stat-num"><span class="counter" data-target="24">0</span>h</div><div class="stat-label">Response Time</div></div>
+  </div>
+</div>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <div class="marquee-item"><i class="fas fa-code"></i>Web Development</div>
+    <div class="marquee-item"><i class="fas fa-palette"></i>UI/UX Design</div>
+    <div class="marquee-item"><i class="fas fa-mobile-alt"></i>Responsive Design</div>
+    <div class="marquee-item"><i class="fas fa-search"></i>SEO Optimisation</div>
+    <div class="marquee-item"><i class="fas fa-shopping-cart"></i>E-Commerce Sites</div>
+    <div class="marquee-item"><i class="fas fa-bullhorn"></i>Landing Pages</div>
+    <div class="marquee-item"><i class="fas fa-paint-brush"></i>Brand Identity</div>
+    <div class="marquee-item"><i class="fas fa-chart-line"></i>Digital Growth</div>
+    <div class="marquee-item"><i class="fas fa-server"></i>Hosting & Domains</div>
+    <div class="marquee-item"><i class="fas fa-handshake"></i>Ongoing Support</div>
+    <!-- duplicate for seamless loop -->
+    <div class="marquee-item"><i class="fas fa-code"></i>Web Development</div>
+    <div class="marquee-item"><i class="fas fa-palette"></i>UI/UX Design</div>
+    <div class="marquee-item"><i class="fas fa-mobile-alt"></i>Responsive Design</div>
+    <div class="marquee-item"><i class="fas fa-search"></i>SEO Optimisation</div>
+    <div class="marquee-item"><i class="fas fa-shopping-cart"></i>E-Commerce Sites</div>
+    <div class="marquee-item"><i class="fas fa-bullhorn"></i>Landing Pages</div>
+    <div class="marquee-item"><i class="fas fa-paint-brush"></i>Brand Identity</div>
+    <div class="marquee-item"><i class="fas fa-chart-line"></i>Digital Growth</div>
+    <div class="marquee-item"><i class="fas fa-server"></i>Hosting & Domains</div>
+    <div class="marquee-item"><i class="fas fa-handshake"></i>Ongoing Support</div>
+  </div>
+</div>
+
+<!-- PROCESS -->
+<section id="process">
+  <div class="process-header reveal">
+    <p class="section-eyebrow">How We Work</p>
+    <h2 class="section-title">From Idea to <em>Live Website</em></h2>
+    <p class="section-desc">A clear, collaborative process so you always know what's happening — no jargon, no surprises.</p>
+  </div>
+  <div class="process-rail">
+    <div class="process-step reveal d1">
+      <div class="process-icon"><i class="fas fa-comments"></i></div>
+      <h3>Discover</h3>
+      <p>We learn your business, goals, and audience so every decision is rooted in what actually matters to you.</p>
+    </div>
+    <div class="process-step reveal d2">
+      <div class="process-icon"><i class="fas fa-pencil-ruler"></i></div>
+      <h3>Design</h3>
+      <p>We craft wireframes and visual designs — matching your brand and optimised for user experience.</p>
+    </div>
+    <div class="process-step reveal d3">
+      <div class="process-icon"><i class="fas fa-code"></i></div>
+      <h3>Build</h3>
+      <p>Clean, fast, and responsive code — built to perform on every device and load in seconds.</p>
+    </div>
+    <div class="process-step reveal d4">
+      <div class="process-icon"><i class="fas fa-rocket"></i></div>
+      <h3>Launch</h3>
+      <p>We handle deployment, domain setup, and final testing — then hand you a site that's live and ready.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES TEASER -->
+<section id="services-home">
+  <div class="services-header reveal">
+    <p class="section-eyebrow">What We Do</p>
+    <h2 class="section-title">Every Service Your <em>Online Presence</em> Needs</h2>
+    <p class="section-desc">From a beautiful landing page to a full e-commerce store — we cover the whole digital stack.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card reveal d1">
+      <div class="svc-icon"><i class="fas fa-laptop-code"></i></div>
+      <h3>Website Design & Dev</h3>
+      <p>Custom, pixel-perfect websites built for speed, conversions, and your brand identity.</p>
+    </div>
+    <div class="service-card reveal d2">
+      <div class="svc-icon"><i class="fas fa-layer-group"></i></div>
+      <h3>UI/UX Design</h3>
+      <p>Interfaces that feel intuitive, look stunning, and keep visitors engaged from the first click.</p>
+    </div>
+    <div class="service-card reveal d3">
+      <div class="svc-icon"><i class="fas fa-shopping-bag"></i></div>
+      <h3>E-Commerce</h3>
+      <p>Online stores that make buying easy — integrated payments, product pages, and seamless checkout.</p>
+    </div>
+    <div class="service-card reveal d4">
+      <div class="svc-icon"><i class="fas fa-search"></i></div>
+      <h3>SEO & Performance</h3>
+      <p>Technically sound sites with fast load times, proper structure, and on-page SEO baked in from day one.</p>
+    </div>
+    <div class="service-card reveal d5">
+      <div class="svc-icon"><i class="fas fa-bullhorn"></i></div>
+      <h3>Landing Pages</h3>
+      <p>High-converting single pages for your campaigns, ads, and product launches.</p>
+    </div>
+    <div class="service-card reveal d6">
+      <div class="svc-icon"><i class="fas fa-headset"></i></div>
+      <h3>Maintenance & Support</h3>
+      <p>Your site stays updated, secure, and performing — we're one message away when you need us.</p>
+    </div>
+    <div class="service-card reveal d7">
+      <div class="svc-icon"><i class="fas fa-paint-brush"></i></div>
+      <h3>Brand Identity</h3>
+      <p>Logo, colour system, and visual language — a cohesive brand that works across every touchpoint.</p>
+    </div>
+    <div class="service-card reveal d8">
+      <div class="svc-icon"><i class="fas fa-chart-bar"></i></div>
+      <h3>Analytics & Tracking</h3>
+      <p>We set up Google Analytics, heatmaps, and conversion tracking so you can see what's working.</p>
+    </div>
+  </div>
+  <div style="text-align:center; margin-top: 3rem;">
+    <a href="services.html" class="btn-ink"><i class="fas fa-arrow-right"></i>View All Services</a>
+  </div>
+</section>
+
+<!-- WHY WEBLOFT -->
+<section id="why">
+  <div class="why-header reveal">
+    <p class="section-eyebrow">Why Choose Us</p>
+    <h2 class="section-title">What Makes Webloft <em>Different</em></h2>
+    <p class="section-desc">We're not a faceless agency. We're builders who care about your results as much as you do.</p>
+  </div>
+  <div class="why-grid">
+    <div class="why-card reveal d1">
+      <div class="why-icon"><i class="fas fa-bolt"></i></div>
+      <h3>Fast Turnaround</h3>
+      <p>Most projects go from brief to live in 7–14 days. No endless back-and-forth, no waiting months for a simple site.</p>
+    </div>
+    <div class="why-card reveal d2">
+      <div class="why-icon"><i class="fas fa-rupee-sign"></i></div>
+      <h3>Honest Pricing</h3>
+      <p>Transparent quotes with no hidden costs. You know exactly what you're getting before you sign anything.</p>
+    </div>
+    <div class="why-card reveal d3">
+      <div class="why-icon"><i class="fab fa-whatsapp"></i></div>
+      <h3>Direct Access</h3>
+      <p>You talk directly to the person building your site — no account managers, no ticket queues, just real communication.</p>
+    </div>
+    <div class="why-card reveal d4">
+      <div class="why-icon"><i class="fas fa-mobile-alt"></i></div>
+      <h3>Mobile-First Always</h3>
+      <p>Every site we build looks and works flawlessly on phones — because most of your visitors are on one.</p>
+    </div>
+    <div class="why-card reveal d5">
+      <div class="why-icon"><i class="fas fa-heart"></i></div>
+      <h3>We Actually Care</h3>
+      <p>We're invested in your success. If your website doesn't perform, we want to know and fix it.</p>
+    </div>
+    <div class="why-card reveal d6">
+      <div class="why-icon"><i class="fas fa-lock"></i></div>
+      <h3>You Own Everything</h3>
+      <p>All code, all files, all accounts — 100% yours. No lock-in, no subscriptions you can't cancel.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="testi-header reveal">
+    <p class="section-eyebrow">Client Stories</p>
+    <h2 class="section-title">What Our Clients <em>Say</em></h2>
+    <p class="section-desc">Early days, real results. Here's what people are saying after working with Webloft.</p>
+  </div>
+  <div class="testi-grid">
+    <div class="testi-card reveal d1">
+      <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+      <p class="testi-text">"Webloft built our company website and it honestly exceeded our expectations. Professional, fast, and they really understood our brand. Our enquiries have gone up noticeably since launch."</p>
+      <div class="testi-author">
+        <div class="testi-avatar">A</div>
+        <div>
+          <div class="testi-name">Axis Construction & Leasing Co.</div>
+          <div class="testi-co">Real Estate Developer, Ludhiana</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card reveal d2">
+      <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+      <p class="testi-text">"The team at Webloft is incredibly responsive. They delivered our landing page in under a week and it looks exactly like what we had in mind — maybe better. Highly recommended."</p>
+      <div class="testi-author">
+        <div class="testi-avatar">S</div>
+        <div>
+          <div class="testi-name">Startup Client</div>
+          <div class="testi-co">Tech Startup, Punjab</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card reveal d3">
+      <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+      <p class="testi-text">"What I loved most was how simple the process was. Explained what I needed, they built it, I loved it. No confusion, no delays. Will definitely be back for the next project."</p>
+      <div class="testi-author">
+        <div class="testi-avatar">R</div>
+        <div>
+          <div class="testi-name">Retail Business Owner</div>
+          <div class="testi-co">Local Business, India</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO TEASER -->
+<div style="padding: 0 1.25rem 90px; background: #fff; text-align: center;">
+  <div class="reveal">
+    <p class="section-eyebrow" style="justify-content:center;">Our Work</p>
+    <h2 class="section-title" style="max-width:600px;margin:0 auto 1rem;">Real Sites, <em>Real Results</em></h2>
+    <p class="section-desc" style="margin: 0 auto 2rem; text-align:center;">See how we've helped businesses look credible and grow online.</p>
+    <a href="portfolio.html" class="btn-grad"><i class="fas fa-arrow-right"></i>View Portfolio</a>
+  </div>
+</div>
+
+<!-- CTA BAND -->
+<div class="cta-band">
+  <div class="cta-band-inner reveal">
+    <h2>Your Business Deserves a Better Website</h2>
+    <p>Let's build something that makes people stop scrolling. First consultation is completely free.</p>
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+      <a href="contact.html" class="btn-grad"><i class="fas fa-rocket"></i>Start Your Project</a>
+      <a href="https://wa.me/919179818227?text=Hi%20Webloft%2C%20I%20want%20to%20discuss%20a%20project." target="_blank" rel="noopener noreferrer" class="btn-outline"><i class="fab fa-whatsapp"></i>Chat on WhatsApp</a>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="foot-brand">
+      <a href="index.html" class="logo">
+        <div class="mark">W</div>Webloft
+      </a>
+      <p>We build digital experiences that help businesses grow — fast, affordable, and built to last.</p>
+      <div class="soc-row" style="margin-top:1.2rem;padding-top:1.2rem;border-top:1px solid rgba(255,255,255,0.08);">
+        <a href="https://www.instagram.com/webloftorg" target="_blank" rel="noopener noreferrer" class="soc-btn soc-ig" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="https://wa.me/919179818227" target="_blank" rel="noopener noreferrer" class="soc-btn soc-wa" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+        <a href="mailto:webloftorg@gmail.com" class="soc-btn soc-em" aria-label="Email"><i class="fas fa-envelope"></i></a>
+      </div>
+    </div>
+    <div class="foot-col">
+      <h4>Pages</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="portfolio.html">Portfolio</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+    <div class="foot-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="services.html">Web Design & Dev</a></li>
+        <li><a href="services.html">UI/UX Design</a></li>
+        <li><a href="services.html">E-Commerce</a></li>
+        <li><a href="services.html">Landing Pages</a></li>
+        <li><a href="services.html">SEO & Performance</a></li>
+      </ul>
+    </div>
+    <div class="foot-col">
+      <h4>Contact</h4>
+      <div class="foot-contact-li"><i class="fas fa-envelope"></i><span><a href="mailto:webloftorg@gmail.com">webloftorg@gmail.com</a></span></div>
+      <div class="foot-contact-li"><i class="fas fa-phone-alt"></i><span><a href="tel:+919179818227">+91 91798 18227</a></span></div>
+      <div class="foot-contact-li"><i class="fab fa-instagram"></i><span><a href="https://www.instagram.com/webloftorg" target="_blank" rel="noopener noreferrer">@webloftorg</a></span></div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; <span id="yr"></span> Webloft. All rights reserved.</p>
+    <p>Built with <span>&#10084;</span> by <span>Webloft</span></p>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+<script>
+document.getElementById('yr').textContent = new Date().getFullYear();
+
+// Typewriter
+const words = ['Convert', 'Stand Out', 'Sell More', 'Build Trust', 'Grow Fast'];
+let wi = 0, ci = 0, deleting = false;
+const el = document.getElementById('typed');
+function type() {
+  const word = words[wi];
+  el.textContent = deleting ? word.substring(0, ci--) : word.substring(0, ci++);
+  let delay = deleting ? 60 : 90;
+  if (!deleting && ci === word.length + 1) { delay = 1800; deleting = true; }
+  else if (deleting && ci === 0) { deleting = false; wi = (wi + 1) % words.length; delay = 300; }
+  setTimeout(type, delay);
+}
+type();
+</script>
+</body>
+</html>

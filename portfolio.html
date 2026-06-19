@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio — Webloft Digital Agency</title>
+<meta name="description" content="See Webloft's portfolio of web design and development projects. Real websites built for real businesses across India.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="stylesheet" href="style.css">
+<style>
+/* ── PORTFOLIO-ONLY ── */
+#portfolio-section { padding: 90px 1.25rem; background: var(--sky); width: 100%; }
+.port-header { max-width: 1200px; margin: 0 auto; text-align: center; margin-bottom: 3.5rem; }
+.port-header .section-desc { margin: 0 auto; }
+
+/* filter tabs */
+.port-filters {
+  display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-bottom: 3rem;
+}
+.filter-btn {
+  padding: 9px 20px; border-radius: 25px; font-size: 0.83rem; font-weight: 600;
+  border: 1.5px solid var(--line); background: #fff; color: var(--slate);
+  cursor: pointer; transition: all 0.25s; -webkit-tap-highlight-color: transparent;
+}
+.filter-btn.active, .filter-btn:hover { background: var(--grad); color: #fff; border-color: transparent; box-shadow: 0 6px 18px rgba(41,197,232,0.28); }
+
+/* portfolio cards */
+.port-grid {
+  max-width: 1200px; margin: 0 auto;
+  display: grid; gap: 30px;
+}
+.port-case {
+  background: #fff; border: 1px solid var(--line); border-radius: 20px; overflow: hidden;
+  transition: box-shadow 0.35s, transform 0.35s;
+}
+.port-case:hover { box-shadow: 0 24px 64px rgba(11,30,51,0.13); transform: translateY(-5px); }
+.port-case-grid { display: grid; grid-template-columns: 1.1fr 1fr; }
+.port-case.reverse .port-case-grid { grid-template-columns: 1fr 1.1fr; }
+.port-img {
+  position: relative; overflow: hidden; min-height: 340px;
+  background: var(--ink);
+}
+.port-img .img-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to right, rgba(11,30,51,0.7), transparent);
+  z-index: 1;
+}
+.port-case.reverse .port-img .img-overlay { background: linear-gradient(to left, rgba(11,30,51,0.7), transparent); }
+.port-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.5s ease; }
+.port-case:hover .port-img img { transform: scale(1.04); }
+.port-browser-bar {
+  position: absolute; top: 0; left: 0; right: 0; height: 36px;
+  background: rgba(20,44,71,0.9); z-index: 2;
+  display: flex; align-items: center; gap: 7px; padding: 0 14px;
+}
+.port-browser-bar span { width: 9px; height: 9px; border-radius: 50%; }
+.port-browser-bar span:nth-child(1) { background: #FF5F57; }
+.port-browser-bar span:nth-child(2) { background: #FEBC2E; }
+.port-browser-bar span:nth-child(3) { background: #28C840; }
+.port-browser-url {
+  margin-left: 10px; background: rgba(255,255,255,0.08); border-radius: 4px;
+  padding: 3px 12px; font-size: 0.68rem; color: rgba(255,255,255,0.5);
+  flex: 1; max-width: 220px; font-family: monospace; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.port-info { padding: 2.8rem; display: flex; flex-direction: column; justify-content: center; }
+.port-tag { display: inline-flex; align-items: center; gap: 7px; background: var(--grad); color: #fff; font-size: 0.68rem; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; padding: 5px 13px; border-radius: 20px; margin-bottom: 1.1rem; width: fit-content; }
+.port-info h2 { font-family: var(--fd); font-size: clamp(1.4rem, 3vw, 1.85rem); font-weight: 700; color: var(--ink); margin-bottom: 0.5rem; line-height: 1.25; }
+.port-client { font-size: 0.78rem; color: var(--blue); font-weight: 600; letter-spacing: 0.5px; margin-bottom: 0.9rem; }
+.port-info > p { color: var(--slate); font-size: 0.9rem; line-height: 1.72; margin-bottom: 1.4rem; }
+.port-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 1.5rem; }
+.port-meta span { font-size: 0.76rem; background: var(--sky); border: 1px solid var(--line); color: var(--ink); padding: 5px 12px; border-radius: 20px; display: flex; align-items: center; gap: 5px; }
+.port-meta span i { color: var(--cyan); font-size: 0.7rem; }
+.port-results { background: var(--sky); border-radius: 10px; padding: 1.1rem 1.3rem; margin-bottom: 1.5rem; border-left: 3px solid var(--cyan); }
+.port-results p { font-size: 0.84rem; color: var(--ink); font-weight: 500; }
+.port-results p i { color: var(--cyan); margin-right: 6px; }
+
+/* coming soon placeholder */
+.port-coming {
+  background: #fff; border: 2px dashed var(--line); border-radius: 20px;
+  padding: 3.5rem; text-align: center;
+  transition: border-color 0.3s;
+}
+.port-coming:hover { border-color: var(--cyan); }
+.port-coming-icon {
+  width: 72px; height: 72px; border-radius: 50%;
+  background: var(--sky); margin: 0 auto 1.2rem;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.8rem; color: var(--blue);
+}
+.port-coming h3 { font-family: var(--fd); font-size: 1.2rem; font-weight: 700; color: var(--ink); margin-bottom: 0.5rem; }
+.port-coming p  { font-size: 0.88rem; color: var(--slate); max-width: 400px; margin: 0 auto; }
+
+/* stats strip inside portfolio */
+.port-stat-strip {
+  max-width: 1200px; margin: 3rem auto 0;
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px;
+}
+.port-stat {
+  background: var(--ink); border-radius: 14px; padding: 1.8rem;
+  text-align: center; position: relative; overflow: hidden;
+}
+.port-stat::before {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(circle at 50% 0%, rgba(41,197,232,0.15), transparent 60%);
+}
+.port-stat-num {
+  font-family: var(--fd); font-size: 2rem; font-weight: 800;
+  background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent;
+  position: relative; z-index: 1;
+}
+.port-stat-lbl { font-size: 0.76rem; color: rgba(255,255,255,0.55); text-transform: uppercase; letter-spacing: 1.5px; margin-top: 5px; position: relative; z-index: 1; }
+
+@media (max-width: 1024px) {
+  .port-case-grid, .port-case.reverse .port-case-grid { grid-template-columns: 1fr; }
+  .port-img { min-height: 220px; }
+  .port-stat-strip { grid-template-columns: 1fr 1fr 1fr; }
+}
+@media (max-width: 600px) {
+  .port-info { padding: 1.8rem 1.4rem; }
+  .port-stat-strip { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<div id="loader"><div class="loader-mark">W</div></div>
+
+<div class="float-btns">
+  <a href="tel:+919179818227" class="float-btn float-call" aria-label="Call Webloft"><i class="fas fa-phone-alt"></i></a>
+  <a href="https://wa.me/919179818227?text=Hi%20Webloft%2C%20I%27d%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener noreferrer" class="float-btn float-wa" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+</div>
+
+<nav id="navbar" class="solid">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo"><div class="mark">W</div>Web<span>loft</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="portfolio.html" class="active">Portfolio</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="contact.html" class="nav-cta">Start a Project</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<div id="mobile-menu" aria-hidden="true">
+  <a href="index.html">Home</a>
+  <a href="about.html">About</a>
+  <a href="services.html">Services</a>
+  <a href="portfolio.html">Portfolio</a>
+  <a href="contact.html">Contact</a>
+  <a href="contact.html" class="mob-cta">Start a Project</a>
+</div>
+
+<!-- PAGE HERO -->
+<div class="page-hero">
+  <div class="page-hero-inner">
+    <p class="page-eyebrow">Our Portfolio</p>
+    <h1 class="page-title">Real Sites.<br><em>Real Results</em>.</h1>
+    <p class="page-desc">Every project here represents a real business, a real brief, and a real outcome. We don't do filler work.</p>
+  </div>
+</div>
+
+<!-- PORTFOLIO SECTION -->
+<section id="portfolio-section">
+  <div class="port-header reveal">
+    <p class="section-eyebrow">Case Studies</p>
+    <h2 class="section-title">Work We're <em>Proud Of</em></h2>
+    <p class="section-desc">Each project is built from scratch, tailored to the client's brand and goals.</p>
+  </div>
+
+  <div class="port-filters reveal">
+    <button class="filter-btn active">All Projects</button>
+    <button class="filter-btn">Real Estate</button>
+    <button class="filter-btn">Business</button>
+    <button class="filter-btn">Landing Pages</button>
+  </div>
+
+  <div class="port-grid">
+
+    <!-- PROJECT 1: ACLC -->
+    <div class="port-case reveal d1">
+      <div class="port-case-grid">
+        <div class="port-img">
+          <div class="port-browser-bar">
+            <span></span><span></span><span></span>
+            <div class="port-browser-url">axisconstructionandleasing.com</div>
+          </div>
+          <div class="img-overlay"></div>
+          <img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?q=80&w=1000&auto=format&fit=crop" alt="Axis Construction & Leasing Co. Website" loading="lazy">
+        </div>
+        <div class="port-info">
+          <div class="port-tag"><i class="fas fa-building"></i>Real Estate</div>
+          <h2>Axis Construction & Leasing Co.</h2>
+          <div class="port-client">Client — ACLC, Ludhiana, Punjab, India</div>
+          <p>A full branded company website for one of Ludhiana's growing real estate developers. Built from the ground up using brand details sourced from their Instagram, featuring their flagship project Ananta Vilasa in Dholera Smart City.</p>
+          <div class="port-meta">
+            <span><i class="fas fa-code"></i>HTML / CSS / JS</span>
+            <span><i class="fas fa-mobile-alt"></i>Fully Responsive</span>
+            <span><i class="fas fa-bolt"></i>7-Day Delivery</span>
+            <span><i class="fas fa-palette"></i>Custom Branding</span>
+          </div>
+          <div class="port-results">
+            <p><i class="fas fa-chart-line"></i>Custom loading screen, hero animations, scroll-reveal sections, floating particles, marquee ticker, and a fully functional enquiry form with WhatsApp integration.</p>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <a href="contact.html" class="btn-grad" style="font-size:0.83rem;padding:10px 18px;"><i class="fas fa-rocket"></i>Get Similar</a>
+            <a href="#" class="btn-outline-ink" style="font-size:0.83rem;padding:10px 18px;"><i class="fas fa-eye"></i>View Live</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROJECT 2: Real Estate Consultant -->
+    <div class="port-case reverse reveal d2">
+      <div class="port-case-grid">
+        <div class="port-info">
+          <div class="port-tag"><i class="fas fa-home"></i>Real Estate</div>
+          <h2>Shailesh The Realtor</h2>
+          <div class="port-client">Client — Real Estate Consultant, Gurgaon, Haryana</div>
+          <p>A premium personal brand website for an independent real estate consultant in Gurgaon. Features an auto-rotating hero slider, property enquiry forms, listing submission, and a WhatsApp lead capture — all on a single polished page.</p>
+          <div class="port-meta">
+            <span><i class="fas fa-code"></i>HTML / CSS / JS</span>
+            <span><i class="fas fa-images"></i>Hero Slider</span>
+            <span><i class="fas fa-map-marker-alt"></i>Gurgaon Focus</span>
+            <span><i class="fas fa-star"></i>Gold Luxury Theme</span>
+          </div>
+          <div class="port-results">
+            <p><i class="fas fa-chart-line"></i>Animated hero slider, counter stats, property enquiry + listing forms, Google Maps embed, scroll-reveal animations, and mobile-optimised WhatsApp lead funnel.</p>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <a href="contact.html" class="btn-grad" style="font-size:0.83rem;padding:10px 18px;"><i class="fas fa-rocket"></i>Get Similar</a>
+          </div>
+        </div>
+        <div class="port-img">
+          <div class="port-browser-bar">
+            <span></span><span></span><span></span>
+            <div class="port-browser-url">shailesh-therealtor.in</div>
+          </div>
+          <div class="img-overlay" style="background:linear-gradient(to left,rgba(11,30,51,0.7),transparent)"></div>
+          <img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?q=80&w=1000&auto=format&fit=crop" alt="Shailesh The Realtor Website" loading="lazy">
+        </div>
+      </div>
+    </div>
+
+    <!-- PROJECT 3: Coming Soon Placeholder -->
+    <div class="port-coming reveal d3">
+      <div class="port-coming-icon"><i class="fas fa-plus"></i></div>
+      <h3>Your Project Could Be Here</h3>
+      <p>We're actively taking on new clients. Whether you need a landing page, a full site, or an e-commerce store — let's build something great together.</p>
+      <div style="margin-top:1.8rem;display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+        <a href="contact.html" class="btn-grad"><i class="fas fa-rocket"></i>Start a Project</a>
+        <a href="https://wa.me/919179818227?text=Hi%20Webloft%2C%20I%27d%20like%20to%20discuss%20a%20new%20project." target="_blank" rel="noopener noreferrer" class="btn-outline-ink"><i class="fab fa-whatsapp"></i>WhatsApp Us</a>
+      </div>
+    </div>
+
+  </div><!-- /port-grid -->
+
+  <!-- Portfolio Stats Strip -->
+  <div class="port-stat-strip">
+    <div class="port-stat reveal d1">
+      <div class="port-stat-num">100%</div>
+      <div class="port-stat-lbl">Custom Built — No Templates</div>
+    </div>
+    <div class="port-stat reveal d2">
+      <div class="port-stat-num">2+</div>
+      <div class="port-stat-lbl">Industries Served</div>
+    </div>
+    <div class="port-stat reveal d3">
+      <div class="port-stat-num">7 Days</div>
+      <div class="port-stat-lbl">Average Project Delivery</div>
+    </div>
+  </div>
+
+</section>
+
+<!-- PROCESS -->
+<section id="process" style="background:var(--sky);">
+  <div class="process-header reveal">
+    <p class="section-eyebrow">Our Process</p>
+    <h2 class="section-title">How Every Project <em>Gets Built</em></h2>
+    <p class="section-desc">Consistent process, consistent quality — every single time.</p>
+  </div>
+  <div class="process-rail">
+    <div class="process-step reveal d1">
+      <div class="process-icon"><i class="fas fa-comments"></i></div>
+      <h3>Brief</h3>
+      <p>You tell us about your business, goals, and what you need. WhatsApp, call, or email — your choice.</p>
+    </div>
+    <div class="process-step reveal d2">
+      <div class="process-icon"><i class="fas fa-pencil-ruler"></i></div>
+      <h3>Design</h3>
+      <p>We propose the layout, visual direction, and copy. You give feedback. We refine until it's right.</p>
+    </div>
+    <div class="process-step reveal d3">
+      <div class="process-icon"><i class="fas fa-code"></i></div>
+      <h3>Build</h3>
+      <p>Clean code, fast performance, mobile-first. Built to a standard we'd be happy to show in our own portfolio.</p>
+    </div>
+    <div class="process-step reveal d4">
+      <div class="process-icon"><i class="fas fa-rocket"></i></div>
+      <h3>Launch</h3>
+      <p>Domain, hosting, deployment — handled. We hand you the keys to a site that's live and performing.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="cta-band">
+  <div class="cta-band-inner reveal">
+    <h2>Like What You See?</h2>
+    <p>Let's add your project to this page. Tell us your idea and we'll tell you how we'd bring it to life.</p>
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+      <a href="contact.html" class="btn-grad"><i class="fas fa-rocket"></i>Start Your Project</a>
+      <a href="services.html" class="btn-outline"><i class="fas fa-list"></i>See All Services</a>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="foot-brand">
+      <a href="index.html" class="logo"><div class="mark">W</div>Webloft</a>
+      <p>We build digital experiences that help businesses grow — fast, affordable, and built to last.</p>
+      <div class="soc-row" style="margin-top:1.2rem;padding-top:1.2rem;border-top:1px solid rgba(255,255,255,0.08);">
+        <a href="https://www.instagram.com/webloftorg" target="_blank" rel="noopener noreferrer" class="soc-btn soc-ig" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="https://wa.me/919179818227" target="_blank" rel="noopener noreferrer" class="soc-btn soc-wa" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+        <a href="mailto:webloftorg@gmail.com" class="soc-btn soc-em" aria-label="Email"><i class="fas fa-envelope"></i></a>
+      </div>
+    </div>
+    <div class="foot-col">
+      <h4>Pages</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="portfolio.html">Portfolio</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+    <div class="foot-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="services.html">Web Design & Dev</a></li>
+        <li><a href="services.html">UI/UX Design</a></li>
+        <li><a href="services.html">E-Commerce</a></li>
+        <li><a href="services.html">Landing Pages</a></li>
+        <li><a href="services.html">SEO & Performance</a></li>
+      </ul>
+    </div>
+    <div class="foot-col">
+      <h4>Contact</h4>
+      <div class="foot-contact-li"><i class="fas fa-envelope"></i><span><a href="mailto:webloftorg@gmail.com">webloftorg@gmail.com</a></span></div>
+      <div class="foot-contact-li"><i class="fas fa-phone-alt"></i><span><a href="tel:+919179818227">+91 91798 18227</a></span></div>
+      <div class="foot-contact-li"><i class="fab fa-instagram"></i><span><a href="https://www.instagram.com/webloftorg" target="_blank" rel="noopener noreferrer">@webloftorg</a></span></div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; <span id="yr"></span> Webloft. All rights reserved.</p>
+    <p>Built with <span>&#10084;</span> by <span>Webloft</span></p>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+<script>
+document.getElementById('yr').textContent = new Date().getFullYear();
+
+// Filter tabs (visual only — hides/shows cards by category in future)
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  });
+});
+</script>
+</body>
+</html>

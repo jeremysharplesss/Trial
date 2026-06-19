@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About Us — Webloft Digital Agency</title>
+<meta name="description" content="Learn about Webloft — a young, driven digital agency focused on building websites that actually work for businesses across India.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="stylesheet" href="style.css">
+<style>
+/* ── ABOUT-ONLY ── */
+.values-section { padding: 90px 1.25rem; background: #fff; width: 100%; }
+.values-header  { max-width: 1200px; margin: 0 auto; text-align: center; margin-bottom: 3.5rem; }
+.values-header .section-desc { margin: 0 auto; }
+.values-grid {
+  max-width: 1200px; margin: 0 auto;
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px;
+}
+.value-card {
+  background: var(--sky); border: 1px solid var(--line);
+  border-radius: 14px; padding: 2rem 1.5rem; text-align: center;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.value-card:hover { transform: translateY(-5px); box-shadow: 0 16px 40px rgba(11,30,51,0.1); }
+.value-num {
+  font-family: var(--fd); font-size: 2.8rem; font-weight: 800;
+  background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent;
+  line-height: 1; margin-bottom: 0.5rem;
+}
+.value-card h3 { font-family: var(--fd); font-size: 1rem; font-weight: 700; color: var(--ink); margin-bottom: 0.5rem; }
+.value-card p  { font-size: 0.84rem; color: var(--slate); line-height: 1.65; }
+
+/* timeline */
+.timeline-section { padding: 90px 1.25rem; background: var(--sky); width: 100%; }
+.timeline-header  { max-width: 1200px; margin: 0 auto; text-align: center; margin-bottom: 3.5rem; }
+.timeline-header .section-desc { margin: 0 auto; }
+.timeline { max-width: 720px; margin: 0 auto; position: relative; }
+.timeline::before {
+  content: ''; position: absolute; left: 22px; top: 0; bottom: 0; width: 2px;
+  background: linear-gradient(to bottom, var(--cyan), var(--blue));
+}
+.tl-item { display: flex; gap: 1.8rem; margin-bottom: 2.2rem; position: relative; }
+.tl-dot {
+  flex-shrink: 0; width: 46px; height: 46px; border-radius: 50%;
+  background: var(--grad); display: flex; align-items: center; justify-content: center;
+  color: #fff; font-size: 0.9rem; position: relative; z-index: 1;
+  box-shadow: 0 6px 18px rgba(41,197,232,0.35);
+}
+.tl-body { padding-top: 0.5rem; }
+.tl-date { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; color: var(--blue); margin-bottom: 0.25rem; }
+.tl-body h3 { font-family: var(--fd); font-size: 1.05rem; font-weight: 700; color: var(--ink); margin-bottom: 0.35rem; }
+.tl-body p  { font-size: 0.87rem; color: var(--slate); line-height: 1.65; }
+
+@media (max-width: 1024px) { .values-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 480px)  { .values-grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<div id="loader"><div class="loader-mark">W</div></div>
+
+<div class="float-btns">
+  <a href="tel:+919179818227" class="float-btn float-call" aria-label="Call Webloft"><i class="fas fa-phone-alt"></i></a>
+  <a href="https://wa.me/919179818227?text=Hi%20Webloft%2C%20I%27d%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener noreferrer" class="float-btn float-wa" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+</div>
+
+<nav id="navbar" class="solid">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo"><div class="mark">W</div>Web<span>loft</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html" class="active">About</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="portfolio.html">Portfolio</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="contact.html" class="nav-cta">Start a Project</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<div id="mobile-menu" aria-hidden="true">
+  <a href="index.html">Home</a>
+  <a href="about.html">About</a>
+  <a href="services.html">Services</a>
+  <a href="portfolio.html">Portfolio</a>
+  <a href="contact.html">Contact</a>
+  <a href="contact.html" class="mob-cta">Start a Project</a>
+</div>
+
+<!-- PAGE HERO -->
+<div class="page-hero">
+  <div class="page-hero-inner">
+    <p class="page-eyebrow">About Webloft</p>
+    <h1 class="page-title">Built by Builders.<br>Driven by <em>Results</em>.</h1>
+    <p class="page-desc">We're a lean, ambitious digital agency creating websites that make businesses look credible, attract customers, and grow online.</p>
+  </div>
+</div>
+
+<!-- STORY SECTION -->
+<section class="split-section">
+  <div class="split-grid">
+    <div class="reveal-left">
+      <div class="code-card">
+        <div class="code-dots"><span></span><span></span><span></span></div>
+        <div class="code-line" style="animation-delay:0.5s"><span class="code-kw">const</span> <span class="code-fn">webloft</span> = {</div>
+        <div class="code-line" style="animation-delay:0.8s">  mission: <span class="code-str">'Build websites</span></div>
+        <div class="code-line" style="animation-delay:1s">           <span class="code-str">that actually work'</span>,</div>
+        <div class="code-line" style="animation-delay:1.2s">  founded: <span class="code-str">'2024'</span>,</div>
+        <div class="code-line" style="animation-delay:1.4s">  based: <span class="code-str">'India'</span>,</div>
+        <div class="code-line" style="animation-delay:1.6s">  services: [<span class="code-str">'Web Dev'</span>,</div>
+        <div class="code-line" style="animation-delay:1.8s">    <span class="code-str">'UI/UX'</span>, <span class="code-str">'SEO'</span>,</div>
+        <div class="code-line" style="animation-delay:2s">    <span class="code-str">'E-Commerce'</span>],</div>
+        <div class="code-line" style="animation-delay:2.2s">  promise: <span class="code-str">'No fluff,</span></div>
+        <div class="code-line" style="animation-delay:2.4s">           <span class="code-str">just results'</span></div>
+        <div class="code-line" style="animation-delay:2.6s">};</div>
+        <div class="code-line" style="animation-delay:3s">&nbsp;</div>
+        <div class="code-line" style="animation-delay:3.2s"><span class="code-cm">// Let's build something great</span></div>
+        <div class="code-line" style="animation-delay:3.6s"><span class="code-fn">webloft</span>.<span class="code-fn">launch</span>();</div>
+      </div>
+    </div>
+    <div class="reveal-right">
+      <p class="section-eyebrow">Our Story</p>
+      <h2 class="section-title">A Young Agency with <em>Big Ambitions</em></h2>
+      <p class="section-desc" style="margin-bottom:1.2rem">Webloft was started with one simple belief: every business deserves a professional online presence — not just the big ones with massive budgets.</p>
+      <p class="section-desc" style="margin-bottom:1.2rem">We saw small businesses, local shops, and startups being turned away or overcharged by agencies that didn't care about results — just invoices. So we built something different.</p>
+      <p class="section-desc" style="margin-bottom:1.8rem">At Webloft, you work directly with the person building your site. Fast communication, honest pricing, and work we're genuinely proud of. That's the Webloft way.</p>
+      <div class="split-checks">
+        <div class="check-item"><i class="fas fa-check-circle"></i>Direct communication</div>
+        <div class="check-item"><i class="fas fa-check-circle"></i>No hidden costs</div>
+        <div class="check-item"><i class="fas fa-check-circle"></i>Fast delivery</div>
+        <div class="check-item"><i class="fas fa-check-circle"></i>You own everything</div>
+        <div class="check-item"><i class="fas fa-check-circle"></i>Mobile-first builds</div>
+        <div class="check-item"><i class="fas fa-check-circle"></i>Results-driven design</div>
+      </div>
+      <a href="contact.html" class="btn-ink" style="margin-top:0.5rem"><i class="fas fa-arrow-right"></i>Work With Us</a>
+    </div>
+  </div>
+</section>
+
+<!-- VALUES NUMBERS -->
+<section class="values-section">
+  <div class="values-header reveal">
+    <p class="section-eyebrow">By the Numbers</p>
+    <h2 class="section-title">Small Team, <em>Big Output</em></h2>
+    <p class="section-desc">We're in our early days — and already delivering work we're proud of.</p>
+  </div>
+  <div class="values-grid">
+    <div class="value-card reveal d1">
+      <div class="value-num">10+</div>
+      <h3>Projects Built</h3>
+      <p>Real websites, real clients, real results — from real estate to retail.</p>
+    </div>
+    <div class="value-card reveal d2">
+      <div class="value-num">7</div>
+      <h3>Days Average</h3>
+      <p>Average turnaround from brief to live site — because speed is a feature.</p>
+    </div>
+    <div class="value-card reveal d3">
+      <div class="value-num">100%</div>
+      <h3>Client Ownership</h3>
+      <p>Every file, every account, every line of code — belongs to you, forever.</p>
+    </div>
+    <div class="value-card reveal d4">
+      <div class="value-num">₹0</div>
+      <h3>Lock-In Fees</h3>
+      <p>No forced subscriptions, no exit fees. Stay because we're good, not because you're trapped.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TIMELINE -->
+<section class="timeline-section">
+  <div class="timeline-header reveal">
+    <p class="section-eyebrow">Our Journey</p>
+    <h2 class="section-title">How We Got <em>Here</em></h2>
+    <p class="section-desc">Every big agency started small. This is our story, still being written.</p>
+  </div>
+  <div class="timeline">
+    <div class="tl-item reveal d1">
+      <div class="tl-dot"><i class="fas fa-lightbulb"></i></div>
+      <div class="tl-body">
+        <div class="tl-date">2024 — The Idea</div>
+        <h3>Webloft is Founded</h3>
+        <p>Started with a laptop, an internet connection, and the conviction that small businesses deserve great websites. Webloft__ is born.</p>
+      </div>
+    </div>
+    <div class="tl-item reveal d2">
+      <div class="tl-dot"><i class="fas fa-handshake"></i></div>
+      <div class="tl-body">
+        <div class="tl-date">2024 — First Client</div>
+        <h3>ACLC — Axis Construction & Leasing Co.</h3>
+        <p>We landed our first real client: a real estate company in Ludhiana, Punjab. Delivered a full branded website built from scratch. Proof of concept, achieved.</p>
+      </div>
+    </div>
+    <div class="tl-item reveal d3">
+      <div class="tl-dot"><i class="fas fa-rocket"></i></div>
+      <div class="tl-body">
+        <div class="tl-date">2025 — Growing</div>
+        <h3>Expanding the Portfolio</h3>
+        <p>More clients, more industries, more challenges solved. We refined our process, sharpened our skills, and started building a reputation.</p>
+      </div>
+    </div>
+    <div class="tl-item reveal d4">
+      <div class="tl-dot"><i class="fas fa-star"></i></div>
+      <div class="tl-body">
+        <div class="tl-date">2026 — Today</div>
+        <h3>Building the Future</h3>
+        <p>This website is the latest chapter. We're actively taking on new clients and building toward becoming the go-to digital agency for Indian businesses going online.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BAND -->
+<div class="cta-band">
+  <div class="cta-band-inner reveal">
+    <h2>Ready to Work Together?</h2>
+    <p>Tell us about your project and let's figure out the best way to bring it to life.</p>
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+      <a href="contact.html" class="btn-grad"><i class="fas fa-rocket"></i>Start a Project</a>
+      <a href="portfolio.html" class="btn-outline"><i class="fas fa-eye"></i>See Our Work First</a>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="foot-brand">
+      <a href="index.html" class="logo"><div class="mark">W</div>Webloft</a>
+      <p>We build digital experiences that help businesses grow — fast, affordable, and built to last.</p>
+      <div class="soc-row" style="margin-top:1.2rem;padding-top:1.2rem;border-top:1px solid rgba(255,255,255,0.08);">
+        <a href="https://www.instagram.com/webloftorg" target="_blank" rel="noopener noreferrer" class="soc-btn soc-ig" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="https://wa.me/919179818227" target="_blank" rel="noopener noreferrer" class="soc-btn soc-wa" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+        <a href="mailto:webloftorg@gmail.com" class="soc-btn soc-em" aria-label="Email"><i class="fas fa-envelope"></i></a>
+      </div>
+    </div>
+    <div class="foot-col">
+      <h4>Pages</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="portfolio.html">Portfolio</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+    <div class="foot-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="services.html">Web Design & Dev</a></li>
+        <li><a href="services.html">UI/UX Design</a></li>
+        <li><a href="services.html">E-Commerce</a></li>
+        <li><a href="services.html">Landing Pages</a></li>
+        <li><a href="services.html">SEO & Performance</a></li>
+      </ul>
+    </div>
+    <div class="foot-col">
+      <h4>Contact</h4>
+      <div class="foot-contact-li"><i class="fas fa-envelope"></i><span><a href="mailto:webloftorg@gmail.com">webloftorg@gmail.com</a></span></div>
+      <div class="foot-contact-li"><i class="fas fa-phone-alt"></i><span><a href="tel:+919179818227">+91 91798 18227</a></span></div>
+      <div class="foot-contact-li"><i class="fab fa-instagram"></i><span><a href="https://www.instagram.com/webloftorg" target="_blank" rel="noopener noreferrer">@webloftorg</a></span></div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; <span id="yr"></span> Webloft. All rights reserved.</p>
+    <p>Built with <span>&#10084;</span> by <span>Webloft</span></p>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+<script>document.getElementById('yr').textContent = new Date().getFullYear();</script>
+</body>
+</html>
